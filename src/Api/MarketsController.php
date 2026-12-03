@@ -12,7 +12,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * GET /api/hype/markets?sort=hot|new|top|closing&limit=20
+ * GET /api/hype/markets?sort=hot|new|top|closing&limit=20.
  *
  * Markets the viewer can see that haven't settled. "hot" (hottest right now)
  * sorts by the price change over the last six hours, read from the stored

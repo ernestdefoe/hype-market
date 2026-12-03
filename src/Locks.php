@@ -43,6 +43,7 @@ class Locks
         $names = array_values(array_unique($names));
         sort($names);
         $held = [];
+
         try {
             foreach ($names as $name) {
                 $lock = $store->lock('ernestdefoe-hype-market.'.$name, self::SECONDS);

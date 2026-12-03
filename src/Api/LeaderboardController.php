@@ -13,7 +13,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * GET /api/hype/leaderboard?season=<id>&limit=50
+ * GET /api/hype/leaderboard?season=<id>&limit=50.
  *
  * 🚨 No N+1: one query on hype_scores (kept current by settlement, never
  * summed from positions here), one for its members, one for the seasons and
