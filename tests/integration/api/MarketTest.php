@@ -799,6 +799,7 @@ class MarketTest extends TestCase
         Carbon::setTestNow(Carbon::parse(self::NOW)->addHours(72)->addMinutes(2));
         $scores = $this->app()->getContainer()->make(\ErnestDefoe\HypeMarket\Scores::class);
         \ErnestDefoe\HypeMarket\Scores::$healChunk = 1;
+
         try {
             $read = 0;
             $this->database()->listen(function ($query) use (&$read) {
