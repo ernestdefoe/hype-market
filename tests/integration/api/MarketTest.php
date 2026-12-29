@@ -1005,6 +1005,8 @@ class MarketTest extends TestCase
     {
         $seasons = $this->app()->getContainer()->make(Seasons::class);
         $first = Season::current();
+        // The migration started it on today's real date; the test's clock is its own.
+        $first->forceFill(['started_at' => Carbon::parse(self::NOW)])->save();
         Carbon::setTestNow(Carbon::parse(self::NOW)->addMonth());
         $this->assertTrue($seasons->rollMonthly());
         $this->assertFalse($seasons->rollMonthly());
