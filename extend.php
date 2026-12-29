@@ -18,6 +18,7 @@ use ErnestDefoe\HypeMarket\Gdpr\HypeData;
 use ErnestDefoe\HypeMarket\Http\PageContent;
 use ErnestDefoe\HypeMarket\Listener\OpenMarket;
 use ErnestDefoe\HypeMarket\Notification;
+use ErnestDefoe\HypeMarket\Pictures;
 use ErnestDefoe\HypeMarket\Provider;
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Api\Resource\ForumResource;
@@ -105,6 +106,8 @@ return [
         ->register(Provider\IntegrationsProvider::class),
 
     (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()])
         ->whenExtensionEnabled('flarum-likes', fn () => [
             (new Extend\ServiceProvider())->register(Provider\LikesProvider::class),
         ])

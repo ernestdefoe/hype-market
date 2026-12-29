@@ -5,6 +5,7 @@ namespace ErnestDefoe\HypeMarket\Api;
 use Carbon\Carbon;
 use ErnestDefoe\HypeMarket\Account;
 use ErnestDefoe\HypeMarket\Market;
+use ErnestDefoe\HypeMarket\Pictures;
 use ErnestDefoe\HypeMarket\Position;
 use ErnestDefoe\HypeMarket\Pricing;
 use ErnestDefoe\HypeMarket\Settings;
@@ -23,6 +24,7 @@ class Presenter
     public function __construct(
         private readonly SlugManager $slugs,
         private readonly Settings $settings,
+        private readonly Pictures $pictures,
     ) {
     }
 
@@ -144,7 +146,7 @@ class Presenter
             'username' => $user->username,
             'displayName' => $user->display_name,
             'slug' => $this->slugs->forResource(User::class)->toSlug($user),
-            'avatarUrl' => $user->avatar_url,
+            'avatarUrl' => $this->pictures->of($user),
         ];
     }
 
